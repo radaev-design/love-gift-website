@@ -1,14 +1,12 @@
 
-const experience = document.getElementById("experience");
+const page = document.getElementById("page");
 const openButton = document.getElementById("openButton");
 const revealMessage = document.getElementById("revealMessage");
-const headline = document.getElementById("headline");
-const subtitle = document.getElementById("subtitle");
 const snowLayer = document.getElementById("snow");
 
 let isOpened = false;
+let snowResizeTimer;
 
-// Создание декоративного снега
 function createSnow() {
   if (!snowLayer) return;
 
@@ -19,11 +17,10 @@ function createSnow() {
     const flake = document.createElement("span");
 
     flake.className = "snowflake";
-    flake.textContent = Math.random() > 0.7 ? "✦" : "•";
-
+    flake.textContent = Math.random() > 0.75 ? "✦" : "•";
     flake.style.left = `${Math.random() * 100}%`;
     flake.style.fontSize = `${4 + Math.random() * 8}px`;
-    flake.style.animationDuration = `${9 + Math.random() * 15}s`;
+    flake.style.animationDuration = `${10 + Math.random() * 15}s`;
     flake.style.animationDelay = `${Math.random() * -20}s`;
     flake.style.opacity = `${0.2 + Math.random() * 0.45}`;
 
@@ -33,45 +30,34 @@ function createSnow() {
   snowLayer.replaceChildren(fragment);
 }
 
-// Открытие подарка
 function openGift() {
   if (isOpened) return;
 
   isOpened = true;
-
-  // Запускаем анимацию шкатулки
-  experience.classList.add("is-open");
-
-  // Изменяем текст вступления
-  headline.innerHTML = 'У нас начинается<br><em>новая история</em>';
-
-  subtitle.textContent = "И теперь я хочу поделиться с тобой самым важным.";
-
-  // Скрываем кнопку и показываем послание
   openButton.disabled = true;
 
-  // Показываем финальный текст после открытия шкатулки
+  // Первая часть: мишка реагирует, крышка начинает открываться.
+  page.classList.add("is-open");
+
+  // Вторая часть: появляется эмоциональное сообщение.
   window.setTimeout(() => {
     revealMessage.hidden = false;
 
-    revealMessage.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
-    });
-  }, 1600);
+    // На небольших экранах аккуратно показываем результат.
+    if (window.innerWidth < 650) {
+      revealMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+  }, 2350);
 }
 
-// События
 openButton.addEventListener("click", openGift);
 
-// Запуск снега
 createSnow();
 
-// Пересоздание снега при изменении размера окна
-let resizeTimeout;
-
 window.addEventListener("resize", () => {
-  window.clearTimeout(resizeTimeout);
-
-  resizeTimeout = window.setTimeout(createSnow, 200);
+  window.clearTimeout(snowResizeTimer);
+  snowResizeTimer = window.setTimeout(createSnow, 250);
 });
