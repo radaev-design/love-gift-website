@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#35131f">
   <meta name="description" content="Особенный новогодний подарок от MOMENTO.">
+
   <title>MOMENTO — Особенный подарок</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +14,26 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./effects.css">
+
+  <!-- GSAP: professional animation engine -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+  <!-- tsParticles: winter snowfall -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4/tsparticles.preset.snow.bundle.min.js"></script>
+
+  <!-- party.js: celebration effects -->
+  <script defer src="https://cdn.jsdelivr.net/npm/party-js@latest/bundle/party.min.js"></script>
+
+  <script defer src="./script.js"></script>
 </head>
 
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-  <div class="snow-layer" id="snow" aria-hidden="true"></div>
+
+  <!-- Particle background -->
+  <div id="tsparticles" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="./" aria-label="MOMENTO">
@@ -28,7 +42,7 @@
     <span class="topbar-caption">A LITTLE CHRISTMAS MAGIC</span>
   </header>
 
-  <main class="main" id="main">
+  <main class="main">
     <section class="experience" id="experience">
 
       <div class="intro" id="intro">
@@ -46,7 +60,6 @@
       </div>
 
       <div class="bear-scene" id="bearScene">
-
         <div class="bear-halo"></div>
 
         <div class="stars" aria-hidden="true">
@@ -66,7 +79,7 @@
               <stop offset="1" stop-color="#A87350"/>
             </linearGradient>
 
-            <linearGradient id="face" x1="0" y1="0" x2="0.8" y2="1">
+            <linearGradient id="face" x1="0" y1="0" x2=".8" y2="1">
               <stop offset="0" stop-color="#F3D9BA"/>
               <stop offset="1" stop-color="#DDB58D"/>
             </linearGradient>
@@ -94,36 +107,28 @@
           <ellipse cx="200" cy="405" rx="112" ry="13"
                    fill="#10070A" opacity=".3" filter="url(#shadow)"/>
 
-          <!-- Ноги -->
           <ellipse cx="143" cy="356" rx="48" ry="40" fill="url(#fur)"/>
           <ellipse cx="257" cy="356" rx="48" ry="40" fill="url(#fur)"/>
           <ellipse cx="143" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
           <ellipse cx="257" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
 
-          <!-- Тело -->
           <ellipse cx="200" cy="276" rx="88" ry="105" fill="url(#fur)"/>
           <ellipse cx="200" cy="300" rx="53" ry="68" fill="url(#face)"/>
 
-          <!-- Уши -->
           <circle cx="124" cy="87" r="39" fill="url(#fur)"/>
           <circle cx="276" cy="87" r="39" fill="url(#fur)"/>
           <circle cx="124" cy="87" r="22" fill="#A87556"/>
           <circle cx="276" cy="87" r="22" fill="#A87556"/>
 
-          <!-- Голова -->
           <ellipse cx="200" cy="157" rx="91" ry="94" fill="url(#fur)"/>
-
-          <!-- Морда -->
           <ellipse cx="200" cy="182" rx="64" ry="49" fill="url(#face)"/>
           <ellipse cx="200" cy="190" rx="28" ry="21" fill="#F8E8D2"/>
 
-          <!-- Глаза -->
           <ellipse cx="166" cy="149" rx="5" ry="7" fill="#38251D"/>
           <ellipse cx="234" cy="149" rx="5" ry="7" fill="#38251D"/>
           <circle cx="167" cy="147" r="1.8" fill="white"/>
           <circle cx="235" cy="147" r="1.8" fill="white"/>
 
-          <!-- Нос и улыбка -->
           <ellipse cx="200" cy="187" rx="11" ry="8" fill="#51362D"/>
           <path d="M200 195 Q198 208 186 210 M200 195 Q202 208 214 210"
                 fill="none" stroke="#674438" stroke-width="2.5"
@@ -132,21 +137,17 @@
           <ellipse cx="143" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
           <ellipse cx="257" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
 
-          <!-- Шарфик -->
           <path d="M119 240 Q200 267 281 240 L276 258 Q200 285 124 258Z"
                 fill="#762B3D"/>
 
-          <!-- Руки позади шкатулки -->
           <ellipse cx="119" cy="294" rx="35" ry="53"
                    fill="url(#fur)" transform="rotate(-23 119 294)"/>
           <ellipse cx="281" cy="294" rx="35" ry="53"
                    fill="url(#fur)" transform="rotate(23 281 294)"/>
 
-          <!-- Свечение -->
           <ellipse class="magic-light" cx="200" cy="311" rx="115" ry="95"
                    fill="url(#magicLight)"/>
 
-          <!-- Тест -->
           <g class="test">
             <rect x="150" y="270" width="100" height="35" rx="11"
                   fill="#FFF9F1" stroke="#D8C8B6" stroke-width="2"/>
@@ -157,7 +158,6 @@
             <rect x="159" y="282" width="40" height="10" rx="4" fill="#E9E1D9"/>
           </g>
 
-          <!-- Основание шкатулки -->
           <g class="chest-base">
             <path d="M120 305 Q200 321 280 305 L270 367 Q200 386 130 367Z"
                   fill="url(#chest)" stroke="#D0A767" stroke-width="2.5"/>
@@ -169,7 +169,6 @@
             <circle cx="200" cy="345" r="2.5" fill="#FFF0C9"/>
           </g>
 
-          <!-- Крышка -->
           <g class="chest-lid">
             <path d="M120 307 Q200 286 280 307 L274 267 Q200 249 126 267Z"
                   fill="url(#chest)" stroke="#D2AB6D" stroke-width="2.5"/>
@@ -178,7 +177,6 @@
             <circle cx="200" cy="286" r="7" fill="url(#gold)"/>
           </g>
 
-          <!-- Лапы -->
           <ellipse class="paw paw-left" cx="143" cy="302" rx="29" ry="20"
                    fill="url(#face)" transform="rotate(-13 143 302)"/>
           <ellipse class="paw paw-right" cx="257" cy="302" rx="29" ry="20"
@@ -217,6 +215,5 @@
   <footer class="footer">
     СОЗДАНО С ЛЮБОВЬЮ <span>♥</span> И НЕМНОГО НОВОГОДНЕГО ВОЛШЕБСТВА
   </footer>
-
 </body>
 </html>
