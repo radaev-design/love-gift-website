@@ -1,14 +1,67 @@
 
 /* =========================================
-   MOMENTO — CHARACTER ANIMATION SYSTEM
+   MOMENTO — PREMIUM CHRISTMAS EXPERIENCE
+   VERSION 2.0
    ========================================= */
 
-#tsparticles {
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* =========================================
+   1. BRAND WATERMARK
+   ========================================= */
+
+body::before {
+  content: "MOMENTO";
   position: fixed;
-  inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
-  overflow: hidden;
+
+  top: 50%;
+  left: -3vw;
+
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(90px, 17vw, 260px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1;
+
+  color: #F7E5D2;
+  opacity: .022;
+  white-space: nowrap;
+  user-select: none;
+}
+
+body::after {
+  content: "moments";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+
+  top: 50%;
+  right: -5vw;
+
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(100px, 16vw, 230px);
+
+  color: #E8C48D;
+  opacity: .035;
+  white-space: nowrap;
+  user-select: none;
 }
 
 .topbar,
@@ -18,117 +71,107 @@
   z-index: 2;
 }
 
-/* INTRO */
+/* =========================================
+   2. SUBTLE GOLDEN DECOR
+   ========================================= */
 
-.topbar {
-  animation: headerReveal 1.2s cubic-bezier(.16, 1, .3, 1) both;
+.ambient {
+  pointer-events: none;
+  z-index: 0;
 }
 
-.intro .eyebrow {
-  opacity: 0;
-  animation: detailReveal .9s ease .2s forwards;
+.bear-scene::before,
+.bear-scene::after {
+  content: "❧";
+  position: absolute;
+  z-index: 0;
+
+  top: 43%;
+  color: #E9C78E;
+  opacity: .23;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 65px);
+
+  pointer-events: none;
 }
 
-.intro h1 {
-  opacity: 0;
-  animation: titleReveal 1.3s cubic-bezier(.16, 1, .3, 1) .35s forwards;
+.bear-scene::before {
+  left: -9%;
+  transform: rotate(-35deg);
 }
 
-.intro .subtitle {
-  opacity: 0;
-  animation: detailReveal 1s ease .8s forwards;
+.bear-scene::after {
+  right: -9%;
+  transform: rotate(145deg);
 }
 
-@keyframes headerReveal {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
+/* =========================================
+   3. BEAR — FRIENDLY FACE
+   ========================================= */
+
+/* Убираем угловатые брови */
+#bearBrows {
+  display: none !important;
 }
 
-@keyframes titleReveal {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+/* Более мягкие глаза */
+#bearEyes {
+  transform-box: view-box;
+  transform-origin: center;
 }
 
-@keyframes detailReveal {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.eye-open ellipse {
+  fill: #35251F;
 }
 
-/* SCENE */
-
-.bear-scene {
-  transform-origin: center 70%;
-  will-change: transform;
+.eye-open circle {
+  fill: #FFF9ED;
 }
+
+/* Мягкая улыбка */
+#bearSmile {
+  opacity: 1;
+  transform-origin: center;
+}
+
+#bearSmile path {
+  stroke: #79513D;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Тёплые румяные щёчки */
+#bearCheeks {
+  opacity: .9;
+}
+
+#bearCheeks ellipse {
+  fill: #E99C91;
+  opacity: .48;
+}
+
+/* Счастливая мордочка */
+#bearHappyMouth path:first-child {
+  fill: #704538;
+  stroke: #704538;
+  stroke-linecap: round;
+}
+
+#bearHappyMouth path:last-child {
+  fill: #EAA09A;
+}
+
+/* =========================================
+   4. CHARACTER MOVEMENT
+   ========================================= */
 
 .bear {
   overflow: visible;
-  transform-origin: 50% 80%;
+  transform-origin: center 80%;
   will-change: transform;
 }
-
-.bear-halo {
-  animation: haloBreath 5s ease-in-out infinite;
-}
-
-@keyframes haloBreath {
-  0%, 100% {
-    opacity: .65;
-    transform: scale(.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
-/* GOLDEN ATMOSPHERE */
-
-.magic-aura {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 49%;
-  width: 75%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(.6);
-  background: radial-gradient(
-    circle,
-    rgba(255,235,185,.36) 0%,
-    rgba(235,190,115,.15) 35%,
-    rgba(235,190,115,0) 72%
-  );
-  filter: blur(13px);
-}
-
-.magic-light {
-  opacity: 0;
-  transform: scale(.6);
-  transform-box: fill-box;
-  transform-origin: center;
-  filter: drop-shadow(0 0 8px rgba(255,226,164,.8));
-}
-
-.magic-light.is-glowing {
-  opacity: 1;
-}
-
-#boxSparkles {
-  pointer-events: none;
-}
-
-/* SVG CHARACTER PARTS */
 
 #bearHead {
   transform-box: view-box;
@@ -142,15 +185,9 @@
   will-change: transform;
 }
 
-#bearFeet {
-  transform-box: view-box;
-  transform-origin: 200px 365px;
-}
-
 #bearArmLeft,
 #bearArmRight {
   transform-box: view-box;
-  transform-origin: center;
   will-change: transform;
 }
 
@@ -162,84 +199,159 @@
   transform-origin: 255px 300px;
 }
 
-#bearEyes {
+#bearFeet {
+  transform-box: view-box;
+  transform-origin: 200px 365px;
+}
+
+/* Более мягкое дыхание */
+.bear-scene .bear {
+  animation: gentleBreathing 4.8s ease-in-out infinite;
+}
+
+@keyframes gentleBreathing {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.006);
+  }
+}
+
+/* =========================================
+   5. EYES AND BLINKING
+   ========================================= */
+
+.eye-open,
+.eye-closed {
   transform-box: view-box;
   transform-origin: center;
 }
 
 .eye-closed {
   opacity: 0;
-  transform-box: view-box;
-  transform-origin: center;
 }
 
-.eye-open {
-  transform-box: view-box;
-  transform-origin: center;
+/* =========================================
+   6. CHRISTMAS ATMOSPHERE
+   ========================================= */
+
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-#bearHappyMouth {
-  transform-box: view-box;
-  transform-origin: center;
+.stars span {
+  display: inline-block;
+  animation: softTwinkle 4s ease-in-out infinite;
 }
 
-#bearSmile {
-  transform-box: view-box;
-  transform-origin: center;
+.stars span:nth-child(2) {
+  animation-delay: .8s;
 }
 
-#bearBrows {
-  transform-box: view-box;
-  transform-origin: center;
+.stars span:nth-child(3) {
+  animation-delay: 1.5s;
 }
+
+.stars span:nth-child(4) {
+  animation-delay: 2.2s;
+}
+
+.stars span:nth-child(5) {
+  animation-delay: 3s;
+}
+
+@keyframes softTwinkle {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(.85) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(25deg);
+  }
+}
+
+/* =========================================
+   7. GOLDEN MAGIC
+   ========================================= */
+
+.bear-halo {
+  animation: haloBreath 5s ease-in-out infinite;
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    opacity: .55;
+    transform: scale(.95);
+  }
+
+  50% {
+    opacity: .9;
+    transform: scale(1.08);
+  }
+}
+
+.magic-aura {
+  position: absolute;
+  z-index: 1;
+
+  left: 50%;
+  top: 49%;
+
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,239,202,.3) 0%,
+    rgba(230,190,126,.13) 40%,
+    transparent 73%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.6);
+  filter: blur(15px);
+}
+
+.magic-light {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 12px rgba(255,224,158,.8));
+}
+
+#boxSparkles {
+  pointer-events: none;
+}
+
+/* =========================================
+   8. GIFT BOX
+   ========================================= */
 
 #chestLid {
   transform-box: view-box;
   transform-origin: 200px 307px;
-  transform-style: preserve-3d;
   will-change: transform;
 }
 
 #test {
-  opacity: 0;
   transform-box: view-box;
-  transform-origin: 200px 310px;
-  filter: drop-shadow(0 0 0 rgba(255,235,180,0));
+  transform-origin: center;
   will-change: transform, opacity;
 }
 
-#boxFront,
-#boxBack {
-  transform-box: view-box;
-}
-
-/* IDLE CHARACTER MOTION */
-
-.bear-scene .bear {
-  animation: characterBreathing 4.5s ease-in-out infinite;
-}
-
-@keyframes characterBreathing {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(-3px) scaleY(1.008); }
-}
-
-.stars span {
-  animation: twinkle 3s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: .2;
-    transform: scale(.75) rotate(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2) rotate(35deg);
-  }
-}
-
-/* BUTTON */
+/* =========================================
+   9. BUTTON
+   ========================================= */
 
 .open-button {
   position: relative;
@@ -250,18 +362,23 @@
 .open-button::before {
   content: "";
   position: absolute;
+
   top: -50%;
   left: -100%;
+
   width: 65%;
   height: 200%;
+
   transform: rotate(25deg);
+
   background: linear-gradient(
     90deg,
     transparent,
     rgba(255,255,255,.4),
     transparent
   );
-  transition: left .85s ease;
+
+  transition: left .9s ease;
   z-index: -1;
 }
 
@@ -270,22 +387,16 @@
 }
 
 .open-button .button-arrow {
-  transition: transform .35s ease;
+  transition: transform .4s ease;
 }
 
 .open-button:hover .button-arrow {
   transform: translate(3px, -3px);
 }
 
-/* OPENING STATE */
-
-.experience.is-open .bear-scene {
-  transform-origin: center;
-}
-
-.experience.is-open .scene-caption {
-  opacity: 0;
-}
+/* =========================================
+   10. OPENING EXPERIENCE
+   ========================================= */
 
 .experience.is-open .action-area {
   opacity: 0;
@@ -293,15 +404,11 @@
   pointer-events: none;
 }
 
+.experience.is-open .scene-caption {
+  opacity: 0;
+}
+
 .experience.is-open .magic-aura {
-  opacity: 1;
-}
-
-.experience.is-open .bear-halo {
-  transform: scale(1.35);
-}
-
-.experience.is-open .magic-light {
   opacity: 1;
 }
 
@@ -309,18 +416,16 @@
   opacity: 1;
 }
 
-/* REVEAL */
-
-.reveal-message {
-  transform-origin: center top;
-}
+/* =========================================
+   11. FINAL MESSAGE
+   ========================================= */
 
 .reveal-message[hidden] {
   display: none;
 }
 
 .reveal-message:not([hidden]) .reveal-divider {
-  animation: dividerGlow 2s ease-in-out infinite alternate;
+  animation: dividerGlow 3s ease-in-out infinite alternate;
 }
 
 @keyframes dividerGlow {
@@ -328,45 +433,74 @@
     opacity: .55;
     text-shadow: 0 0 0 transparent;
   }
+
   to {
     opacity: 1;
-    text-shadow: 0 0 14px rgba(236,201,140,.8);
+    text-shadow: 0 0 15px rgba(236,201,140,.7);
   }
 }
 
-/* OPENED CHARACTER EMOTION */
+/* =========================================
+   12. RESPONSIVE
+   ========================================= */
 
-.experience.is-open #bearHappyMouth {
-  opacity: 1;
+@media (min-width: 1200px) {
+  body::before {
+    left: -5vw;
+  }
+
+  body::after {
+    right: -7vw;
+  }
 }
-
-.experience.is-open #bearSmile {
-  opacity: 0;
-}
-
-/* MOBILE */
 
 @media (max-width: 650px) {
+  body::before {
+    left: -25vw;
+    font-size: 105px;
+    opacity: .018;
+  }
+
+  body::after {
+    right: -27vw;
+    font-size: 105px;
+    opacity: .025;
+  }
+
+  .bear-scene::before,
+  .bear-scene::after {
+    font-size: 30px;
+    opacity: .17;
+  }
+
+  .bear-scene::before {
+    left: -2%;
+  }
+
+  .bear-scene::after {
+    right: -2%;
+  }
+
   #tsparticles {
-    opacity: .8;
-  }
-
-  .ambient {
-    opacity: .09;
-  }
-
-  .magic-aura {
-    width: 90%;
+    opacity: .75;
   }
 }
 
 @media (max-width: 380px) {
-  .bear-scene {
-    width: 100%;
+  body::before,
+  body::after {
+    opacity: .012;
+  }
+
+  .bear-scene::before,
+  .bear-scene::after {
+    display: none;
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   13. ACCESSIBILITY
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
