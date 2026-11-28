@@ -1,5 +1,7 @@
 
-/* MOMENTO — PREMIUM MOTION LAYER */
+/* =========================================
+   MOMENTO — CHARACTER ANIMATION SYSTEM
+   ========================================= */
 
 #tsparticles {
   position: fixed;
@@ -16,21 +18,10 @@
   z-index: 2;
 }
 
-/* Cinematic entrance */
+/* INTRO */
 
 .topbar {
   animation: headerReveal 1.2s cubic-bezier(.16, 1, .3, 1) both;
-}
-
-@keyframes headerReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .intro .eyebrow {
@@ -48,6 +39,11 @@
   animation: detailReveal 1s ease .8s forwards;
 }
 
+@keyframes headerReveal {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes titleReveal {
   from {
     opacity: 0;
@@ -62,20 +58,20 @@
 }
 
 @keyframes detailReveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Bear atmosphere */
+/* SCENE */
 
 .bear-scene {
-  transform-origin: 50% 70%;
+  transform-origin: center 70%;
+  will-change: transform;
+}
+
+.bear {
+  overflow: visible;
+  transform-origin: 50% 80%;
   will-change: transform;
 }
 
@@ -94,15 +90,156 @@
   }
 }
 
-.magic-light {
-  filter: drop-shadow(0 0 18px rgba(255, 222, 160, .6));
+/* GOLDEN ATMOSPHERE */
+
+.magic-aura {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 49%;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.6);
+  background: radial-gradient(
+    circle,
+    rgba(255,235,185,.36) 0%,
+    rgba(235,190,115,.15) 35%,
+    rgba(235,190,115,0) 72%
+  );
+  filter: blur(13px);
 }
 
-.chest-lid {
+.magic-light {
+  opacity: 0;
+  transform: scale(.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 8px rgba(255,226,164,.8));
+}
+
+.magic-light.is-glowing {
+  opacity: 1;
+}
+
+#boxSparkles {
+  pointer-events: none;
+}
+
+/* SVG CHARACTER PARTS */
+
+#bearHead {
+  transform-box: view-box;
+  transform-origin: 200px 157px;
+  will-change: transform;
+}
+
+#bearBody {
+  transform-box: view-box;
+  transform-origin: 200px 280px;
+  will-change: transform;
+}
+
+#bearFeet {
+  transform-box: view-box;
+  transform-origin: 200px 365px;
+}
+
+#bearArmLeft,
+#bearArmRight {
+  transform-box: view-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+#bearArmLeft {
+  transform-origin: 145px 300px;
+}
+
+#bearArmRight {
+  transform-origin: 255px 300px;
+}
+
+#bearEyes {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.eye-closed {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.eye-open {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+#bearHappyMouth {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+#bearSmile {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+#bearBrows {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+#chestLid {
+  transform-box: view-box;
+  transform-origin: 200px 307px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#test {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 200px 310px;
+  filter: drop-shadow(0 0 0 rgba(255,235,180,0));
+  will-change: transform, opacity;
+}
+
+#boxFront,
+#boxBack {
   transform-box: view-box;
 }
 
-/* Premium button */
+/* IDLE CHARACTER MOTION */
+
+.bear-scene .bear {
+  animation: characterBreathing 4.5s ease-in-out infinite;
+}
+
+@keyframes characterBreathing {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.008); }
+}
+
+.stars span {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.75) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(35deg);
+  }
+}
+
+/* BUTTON */
 
 .open-button {
   position: relative;
@@ -140,35 +277,46 @@
   transform: translate(3px, -3px);
 }
 
-/* Open sequence */
+/* OPENING STATE */
 
 .experience.is-open .bear-scene {
   transform-origin: center;
 }
 
+.experience.is-open .scene-caption {
+  opacity: 0;
+}
+
+.experience.is-open .action-area {
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+}
+
+.experience.is-open .magic-aura {
+  opacity: 1;
+}
+
 .experience.is-open .bear-halo {
-  animation: magicBloom 1.5s ease-in-out infinite alternate;
+  transform: scale(1.35);
 }
 
-@keyframes magicBloom {
-  from {
-    opacity: .5;
-    filter: blur(0);
-  }
-  to {
-    opacity: 1;
-    filter: blur(8px);
-  }
+.experience.is-open .magic-light {
+  opacity: 1;
 }
 
-.experience.is-open .test {
-  filter: drop-shadow(0 0 12px rgba(255, 237, 199, .7));
+.experience.is-open #test {
+  opacity: 1;
 }
 
-/* Reveal */
+/* REVEAL */
 
 .reveal-message {
   transform-origin: center top;
+}
+
+.reveal-message[hidden] {
+  display: none;
 }
 
 .reveal-message:not([hidden]) .reveal-divider {
@@ -182,11 +330,21 @@
   }
   to {
     opacity: 1;
-    text-shadow: 0 0 14px rgba(236, 201, 140, .8);
+    text-shadow: 0 0 14px rgba(236,201,140,.8);
   }
 }
 
-/* Performance and accessibility */
+/* OPENED CHARACTER EMOTION */
+
+.experience.is-open #bearHappyMouth {
+  opacity: 1;
+}
+
+.experience.is-open #bearSmile {
+  opacity: 0;
+}
+
+/* MOBILE */
 
 @media (max-width: 650px) {
   #tsparticles {
@@ -196,18 +354,27 @@
   .ambient {
     opacity: .09;
   }
+
+  .magic-aura {
+    width: 90%;
+  }
 }
 
+@media (max-width: 380px) {
+  .bear-scene {
+    width: 100%;
+  }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  .topbar,
-  .intro .eyebrow,
-  .intro h1,
-  .intro .subtitle,
-  .bear-halo,
-  .reveal-divider {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
