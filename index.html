@@ -16,23 +16,15 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./effects.css">
 
-  <!-- GSAP: professional animation engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-
-  <!-- tsParticles: winter snowfall -->
   <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4/tsparticles.preset.snow.bundle.min.js"></script>
-
-  <!-- party.js: celebration effects -->
   <script defer src="https://cdn.jsdelivr.net/npm/party-js@latest/bundle/party.min.js"></script>
-
   <script defer src="./script.js"></script>
 </head>
 
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-
-  <!-- Particle background -->
   <div id="tsparticles" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -60,7 +52,9 @@
       </div>
 
       <div class="bear-scene" id="bearScene">
+
         <div class="bear-halo"></div>
+        <div class="magic-aura"></div>
 
         <div class="stars" aria-hidden="true">
           <span>✦</span>
@@ -70,8 +64,10 @@
           <span>✦</span>
         </div>
 
-        <svg class="bear" viewBox="0 0 400 430"
-             role="img" aria-label="Плюшевый мишка с волшебной шкатулкой">
+        <svg class="bear" id="bear" viewBox="0 0 400 440"
+             role="img"
+             aria-label="Плюшевый мишка с волшебной шкатулкой">
+
           <defs>
             <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#E9C49C"/>
@@ -79,7 +75,7 @@
               <stop offset="1" stop-color="#A87350"/>
             </linearGradient>
 
-            <linearGradient id="face" x1="0" y1="0" x2=".8" y2="1">
+            <linearGradient id="furLight" x1="0" y1="0" x2=".8" y2="1">
               <stop offset="0" stop-color="#F3D9BA"/>
               <stop offset="1" stop-color="#DDB58D"/>
             </linearGradient>
@@ -90,75 +86,132 @@
             </linearGradient>
 
             <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F8E3B1"/>
+              <stop offset="0" stop-color="#FFF0C9"/>
+              <stop offset=".5" stop-color="#E9C77E"/>
               <stop offset="1" stop-color="#B98643"/>
             </linearGradient>
 
             <radialGradient id="magicLight">
-              <stop offset="0" stop-color="#FFF1C7" stop-opacity=".95"/>
+              <stop offset="0" stop-color="#FFF8D9" stop-opacity="1"/>
+              <stop offset=".35" stop-color="#F8D993" stop-opacity=".8"/>
               <stop offset="1" stop-color="#E6B75E" stop-opacity="0"/>
             </radialGradient>
 
-            <filter id="shadow">
+            <filter id="bearShadow" x="-30%" y="-30%" width="160%" height="170%">
               <feGaussianBlur stdDeviation="9"/>
             </filter>
+
+            <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="9" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <clipPath id="testWindow">
+              <path d="M133 296 Q200 278 267 296 L260 350 Q200 365 140 350Z"/>
+            </clipPath>
           </defs>
 
-          <ellipse cx="200" cy="405" rx="112" ry="13"
-                   fill="#10070A" opacity=".3" filter="url(#shadow)"/>
+          <!-- SHADOW -->
+          <ellipse cx="200" cy="413" rx="112" ry="13"
+                   fill="#10070A" opacity=".3" filter="url(#bearShadow)"/>
 
-          <ellipse cx="143" cy="356" rx="48" ry="40" fill="url(#fur)"/>
-          <ellipse cx="257" cy="356" rx="48" ry="40" fill="url(#fur)"/>
-          <ellipse cx="143" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
-          <ellipse cx="257" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
+          <!-- FEET -->
+          <g id="bearFeet">
+            <ellipse cx="143" cy="366" rx="48" ry="39" fill="url(#fur)"/>
+            <ellipse cx="257" cy="366" rx="48" ry="39" fill="url(#fur)"/>
+            <ellipse cx="143" cy="375" rx="26" ry="15" fill="#F0D4B5"/>
+            <ellipse cx="257" cy="375" rx="26" ry="15" fill="#F0D4B5"/>
+          </g>
 
-          <ellipse cx="200" cy="276" rx="88" ry="105" fill="url(#fur)"/>
-          <ellipse cx="200" cy="300" rx="53" ry="68" fill="url(#face)"/>
+          <!-- BODY -->
+          <g id="bearBody">
+            <ellipse cx="200" cy="278" rx="88" ry="105" fill="url(#fur)"/>
+            <ellipse cx="200" cy="303" rx="53" ry="68" fill="url(#furLight)"/>
+          </g>
 
-          <circle cx="124" cy="87" r="39" fill="url(#fur)"/>
-          <circle cx="276" cy="87" r="39" fill="url(#fur)"/>
-          <circle cx="124" cy="87" r="22" fill="#A87556"/>
-          <circle cx="276" cy="87" r="22" fill="#A87556"/>
-
-          <ellipse cx="200" cy="157" rx="91" ry="94" fill="url(#fur)"/>
-          <ellipse cx="200" cy="182" rx="64" ry="49" fill="url(#face)"/>
-          <ellipse cx="200" cy="190" rx="28" ry="21" fill="#F8E8D2"/>
-
-          <ellipse cx="166" cy="149" rx="5" ry="7" fill="#38251D"/>
-          <ellipse cx="234" cy="149" rx="5" ry="7" fill="#38251D"/>
-          <circle cx="167" cy="147" r="1.8" fill="white"/>
-          <circle cx="235" cy="147" r="1.8" fill="white"/>
-
-          <ellipse cx="200" cy="187" rx="11" ry="8" fill="#51362D"/>
-          <path d="M200 195 Q198 208 186 210 M200 195 Q202 208 214 210"
-                fill="none" stroke="#674438" stroke-width="2.5"
-                stroke-linecap="round"/>
-
-          <ellipse cx="143" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
-          <ellipse cx="257" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
-
+          <!-- NECK SCARF -->
           <path d="M119 240 Q200 267 281 240 L276 258 Q200 285 124 258Z"
                 fill="#762B3D"/>
 
-          <ellipse cx="119" cy="294" rx="35" ry="53"
-                   fill="url(#fur)" transform="rotate(-23 119 294)"/>
-          <ellipse cx="281" cy="294" rx="35" ry="53"
-                   fill="url(#fur)" transform="rotate(23 281 294)"/>
+          <!-- EARS -->
+          <g id="bearHead">
+            <circle cx="124" cy="87" r="39" fill="url(#fur)"/>
+            <circle cx="276" cy="87" r="39" fill="url(#fur)"/>
+            <circle cx="124" cy="87" r="22" fill="#A87556"/>
+            <circle cx="276" cy="87" r="22" fill="#A87556"/>
 
-          <ellipse class="magic-light" cx="200" cy="311" rx="115" ry="95"
-                   fill="url(#magicLight)"/>
+            <!-- HEAD -->
+            <ellipse cx="200" cy="157" rx="91" ry="94" fill="url(#fur)"/>
 
-          <g class="test">
-            <rect x="150" y="270" width="100" height="35" rx="11"
-                  fill="#FFF9F1" stroke="#D8C8B6" stroke-width="2"/>
-            <rect x="214" y="277" width="26" height="21" rx="4"
-                  fill="#F1E3DD"/>
-            <rect x="220" y="280" width="4" height="15" rx="2" fill="#D65D7B"/>
-            <rect x="230" y="280" width="4" height="15" rx="2" fill="#D65D7B"/>
-            <rect x="159" y="282" width="40" height="10" rx="4" fill="#E9E1D9"/>
+            <!-- MUZZLE -->
+            <ellipse cx="200" cy="182" rx="64" ry="49" fill="url(#furLight)"/>
+            <ellipse cx="200" cy="190" rx="28" ry="21" fill="#F8E8D2"/>
+
+            <!-- EYES -->
+            <g id="bearEyes">
+              <g class="eye-open">
+                <ellipse cx="166" cy="149" rx="5.5" ry="7.5" fill="#38251D"/>
+                <ellipse cx="234" cy="149" rx="5.5" ry="7.5" fill="#38251D"/>
+                <circle cx="168" cy="146.5" r="2" fill="#FFF8EA"/>
+                <circle cx="236" cy="146.5" r="2" fill="#FFF8EA"/>
+              </g>
+
+              <g class="eye-closed">
+                <path d="M158 150 Q166 158 174 150"
+                      fill="none" stroke="#674438" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M226 150 Q234 158 242 150"
+                      fill="none" stroke="#674438" stroke-width="3"
+                      stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- EYEBROWS -->
+            <g id="bearBrows">
+              <path d="M156 136 Q165 131 175 136"
+                    fill="none" stroke="#986A4B" stroke-width="2"
+                    stroke-linecap="round"/>
+              <path d="M225 136 Q235 131 244 136"
+                    fill="none" stroke="#986A4B" stroke-width="2"
+                    stroke-linecap="round"/>
+            </g>
+
+            <!-- NOSE -->
+            <ellipse cx="200" cy="187" rx="11" ry="8" fill="#51362D"/>
+
+            <!-- MOUTH EXPRESSIONS -->
+            <g id="bearSmile">
+              <path d="M200 195 Q198 208 186 210 M200 195 Q202 208 214 210"
+                    fill="none" stroke="#674438" stroke-width="2.5"
+                    stroke-linecap="round"/>
+            </g>
+
+            <g id="bearHappyMouth" opacity="0">
+              <path d="M183 201 Q200 222 217 201"
+                    fill="#674438" stroke="#674438" stroke-width="2"/>
+              <path d="M189 204 Q200 212 211 204"
+                    fill="#D98D87"/>
+            </g>
+
+            <!-- CHEEKS -->
+            <g id="bearCheeks">
+              <ellipse cx="143" cy="187" rx="14" ry="8"
+                       fill="#D98F80" opacity=".4"/>
+              <ellipse cx="257" cy="187" rx="14" ry="8"
+                       fill="#D98F80" opacity=".4"/>
+            </g>
           </g>
 
-          <g class="chest-base">
+          <!-- MAGIC LIGHT BEHIND THE BOX -->
+          <ellipse class="magic-light" cx="200" cy="315"
+                   rx="115" ry="95" fill="url(#magicLight)"
+                   filter="url(#goldGlow)"/>
+
+          <!-- BOX BACK WALL -->
+          <g id="boxBack">
             <path d="M120 305 Q200 321 280 305 L270 367 Q200 386 130 367Z"
                   fill="url(#chest)" stroke="#D0A767" stroke-width="2.5"/>
             <path d="M126 316 Q200 332 274 316"
@@ -169,18 +222,78 @@
             <circle cx="200" cy="345" r="2.5" fill="#FFF0C9"/>
           </g>
 
-          <g class="chest-lid">
-            <path d="M120 307 Q200 286 280 307 L274 267 Q200 249 126 267Z"
-                  fill="url(#chest)" stroke="#D2AB6D" stroke-width="2.5"/>
-            <path d="M126 271 Q200 253 274 271"
-                  fill="none" stroke="#F0D49A" stroke-width="2"/>
-            <circle cx="200" cy="286" r="7" fill="url(#gold)"/>
+          <!-- PREGNANCY TEST -->
+          <g id="test" class="test">
+            <g clip-path="url(#testWindow)">
+              <rect x="142" y="286" width="116" height="48" rx="12"
+                    fill="#FFF9F1" stroke="#D8C8B6" stroke-width="2"/>
+              <rect x="211" y="294" width="34" height="25" rx="5"
+                    fill="#F1E3DD"/>
+              <rect x="219" y="297" width="4.5" height="18" rx="2"
+                    fill="#D65D7B"/>
+              <rect x="231" y="297" width="4.5" height="18" rx="2"
+                    fill="#D65D7B"/>
+              <rect x="151" y="299" width="44" height="10" rx="4"
+                    fill="#E9E1D9"/>
+            </g>
           </g>
 
-          <ellipse class="paw paw-left" cx="143" cy="302" rx="29" ry="20"
-                   fill="url(#face)" transform="rotate(-13 143 302)"/>
-          <ellipse class="paw paw-right" cx="257" cy="302" rx="29" ry="20"
-                   fill="url(#face)" transform="rotate(13 257 302)"/>
+          <!-- FRONT OF BOX -->
+          <g id="boxFront">
+            <path d="M120 309 Q200 325 280 309 L270 367 Q200 386 130 367Z"
+                  fill="url(#chest)" stroke="#D0A767" stroke-width="2.5"/>
+
+            <path d="M126 320 Q200 336 274 320"
+                  fill="none" stroke="#E3C181" stroke-width="2"/>
+
+            <path d="M135 362 Q200 380 265 362"
+                  fill="none" stroke="#B9814C" stroke-width="2"/>
+
+            <circle cx="200" cy="345" r="6" fill="url(#gold)"/>
+            <circle cx="200" cy="345" r="2.5" fill="#FFF0C9"/>
+          </g>
+
+          <!-- BOX LID -->
+          <g id="chestLid" class="chest-lid">
+            <path d="M120 307 Q200 286 280 307 L274 267 Q200 249 126 267Z"
+                  fill="url(#chest)" stroke="#D2AB6D" stroke-width="2.5"/>
+
+            <path d="M126 271 Q200 253 274 271"
+                  fill="none" stroke="#F0D49A" stroke-width="2"/>
+
+            <path d="M133 281 Q200 265 267 281"
+                  fill="none" stroke="#A96A59" stroke-width="1.5"/>
+
+            <circle cx="200" cy="286" r="7" fill="url(#gold)"/>
+            <circle cx="200" cy="286" r="2.5" fill="#FFF0C9"/>
+          </g>
+
+          <!-- LEFT ARM -->
+          <g id="bearArmLeft">
+            <ellipse cx="119" cy="294" rx="35" ry="53"
+                     fill="url(#fur)" transform="rotate(-23 119 294)"/>
+            <ellipse cx="143" cy="302" rx="29" ry="20"
+                     fill="url(#furLight)" transform="rotate(-13 143 302)"/>
+          </g>
+
+          <!-- RIGHT ARM -->
+          <g id="bearArmRight">
+            <ellipse cx="281" cy="294" rx="35" ry="53"
+                     fill="url(#fur)" transform="rotate(23 281 294)"/>
+            <ellipse cx="257" cy="302" rx="29" ry="20"
+                     fill="url(#furLight)" transform="rotate(13 257 302)"/>
+          </g>
+
+          <!-- GOLDEN SPARKLES -->
+          <g id="boxSparkles" opacity="0">
+            <path d="M200 225 L205 239 L219 244 L205 249 L200 263 L195 249 L181 244 L195 239Z"
+                  fill="#FFF0BD"/>
+            <path d="M108 270 L112 279 L121 283 L112 287 L108 296 L104 287 L95 283 L104 279Z"
+                  fill="#E9C77E"/>
+            <path d="M292 263 L296 272 L305 276 L296 280 L292 289 L288 280 L279 276 L288 272Z"
+                  fill="#E9C77E"/>
+          </g>
+
         </svg>
 
         <div class="scene-caption" id="sceneCaption">
