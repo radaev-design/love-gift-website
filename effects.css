@@ -1,0 +1,213 @@
+
+/* MOMENTO — PREMIUM MOTION LAYER */
+
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.topbar,
+.main,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cinematic entrance */
+
+.topbar {
+  animation: headerReveal 1.2s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes headerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro .eyebrow {
+  opacity: 0;
+  animation: detailReveal .9s ease .2s forwards;
+}
+
+.intro h1 {
+  opacity: 0;
+  animation: titleReveal 1.3s cubic-bezier(.16, 1, .3, 1) .35s forwards;
+}
+
+.intro .subtitle {
+  opacity: 0;
+  animation: detailReveal 1s ease .8s forwards;
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes detailReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bear atmosphere */
+
+.bear-scene {
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+
+.bear-halo {
+  animation: haloBreath 5s ease-in-out infinite;
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    opacity: .65;
+    transform: scale(.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.magic-light {
+  filter: drop-shadow(0 0 18px rgba(255, 222, 160, .6));
+}
+
+.chest-lid {
+  transform-box: view-box;
+}
+
+/* Premium button */
+
+.open-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.open-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 65%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.4),
+    transparent
+  );
+  transition: left .85s ease;
+  z-index: -1;
+}
+
+.open-button:hover::before {
+  left: 140%;
+}
+
+.open-button .button-arrow {
+  transition: transform .35s ease;
+}
+
+.open-button:hover .button-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Open sequence */
+
+.experience.is-open .bear-scene {
+  transform-origin: center;
+}
+
+.experience.is-open .bear-halo {
+  animation: magicBloom 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes magicBloom {
+  from {
+    opacity: .5;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(8px);
+  }
+}
+
+.experience.is-open .test {
+  filter: drop-shadow(0 0 12px rgba(255, 237, 199, .7));
+}
+
+/* Reveal */
+
+.reveal-message {
+  transform-origin: center top;
+}
+
+.reveal-message:not([hidden]) .reveal-divider {
+  animation: dividerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes dividerGlow {
+  from {
+    opacity: .55;
+    text-shadow: 0 0 0 transparent;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(236, 201, 140, .8);
+  }
+}
+
+/* Performance and accessibility */
+
+@media (max-width: 650px) {
+  #tsparticles {
+    opacity: .8;
+  }
+
+  .ambient {
+    opacity: .09;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar,
+  .intro .eyebrow,
+  .intro h1,
+  .intro .subtitle,
+  .bear-halo,
+  .reveal-divider {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
