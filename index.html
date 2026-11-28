@@ -3,31 +3,34 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#35131f">
-  <meta name="description" content="Маленькое новогоднее чудо, созданное с любовью.">
-  <title>Особенный подарок — MOMENTO</title>
+  <meta name="description" content="Особенный новогодний подарок от MOMENTO.">
+  <title>MOMENTO — Особенный подарок</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
-  <div class="background-glow"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
   <div class="snow-layer" id="snow" aria-hidden="true"></div>
 
-  <main class="page" id="page">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="MOMENTO">
-        <img src="assets/momento-logo.png" alt="MOMENTO moments">
-      </a>
-      <span class="topbar-label">A LITTLE CHRISTMAS MAGIC</span>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MOMENTO">
+      <img src="./assets/momento-logo.png" alt="MOMENTO moments">
+    </a>
+    <span class="topbar-caption">A LITTLE CHRISTMAS MAGIC</span>
+  </header>
 
-    <section class="hero">
+  <main class="main" id="main">
+    <section class="experience" id="experience">
+
       <div class="intro" id="intro">
         <div class="eyebrow">
           <span></span>
@@ -35,165 +38,155 @@
           <span></span>
         </div>
 
-        <h1>
-          У меня для тебя<br>
-          <em>кое-что особенное</em>
-        </h1>
+        <h1>У меня для тебя<br><em>кое-что особенное</em></h1>
 
         <p class="subtitle">
           Я приготовил(а) для тебя маленькое новогоднее чудо.
         </p>
       </div>
 
-      <div class="scene" id="scene">
-        <div class="scene-aura"></div>
+      <div class="bear-scene" id="bearScene">
 
-        <div class="sparkles" aria-hidden="true">
-          <i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i>
+        <div class="bear-halo"></div>
+
+        <div class="stars" aria-hidden="true">
+          <span>✦</span>
+          <span>✧</span>
+          <span>✦</span>
+          <span>✧</span>
+          <span>✦</span>
         </div>
 
-        <svg class="bear" viewBox="0 0 500 510"
+        <svg class="bear" viewBox="0 0 400 430"
              role="img" aria-label="Плюшевый мишка с волшебной шкатулкой">
           <defs>
             <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#E5BD91"/>
-              <stop offset=".55" stop-color="#C99365"/>
+              <stop offset="0" stop-color="#E9C49C"/>
+              <stop offset=".55" stop-color="#CA986D"/>
               <stop offset="1" stop-color="#A87350"/>
             </linearGradient>
-            <linearGradient id="furLight" x1="0" y1="0" x2=".8" y2="1">
-              <stop offset="0" stop-color="#F0D5B3"/>
-              <stop offset="1" stop-color="#D9B18A"/>
+
+            <linearGradient id="face" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stop-color="#F3D9BA"/>
+              <stop offset="1" stop-color="#DDB58D"/>
             </linearGradient>
-            <linearGradient id="boxWood" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8E3B4D"/>
-              <stop offset="1" stop-color="#451523"/>
+
+            <linearGradient id="chest" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#914354"/>
+              <stop offset="1" stop-color="#481725"/>
             </linearGradient>
+
             <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F8E2A8"/>
+              <stop offset="0" stop-color="#F8E3B1"/>
               <stop offset="1" stop-color="#B98643"/>
             </linearGradient>
-            <linearGradient id="testBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFFFFF"/>
-              <stop offset="1" stop-color="#EDE4DA"/>
-            </linearGradient>
-            <radialGradient id="innerGlow">
+
+            <radialGradient id="magicLight">
               <stop offset="0" stop-color="#FFF1C7" stop-opacity=".95"/>
-              <stop offset="1" stop-color="#E5B45E" stop-opacity="0"/>
+              <stop offset="1" stop-color="#E6B75E" stop-opacity="0"/>
             </radialGradient>
-            <filter id="softShadow" x="-40%" y="-40%" width="180%" height="190%">
-              <feGaussianBlur stdDeviation="10"/>
+
+            <filter id="shadow">
+              <feGaussianBlur stdDeviation="9"/>
             </filter>
           </defs>
 
-          <!-- Ground shadow -->
-          <ellipse cx="250" cy="465" rx="135" ry="17"
-                   fill="#10070A" opacity=".34" filter="url(#softShadow)"/>
+          <ellipse cx="200" cy="405" rx="112" ry="13"
+                   fill="#10070A" opacity=".3" filter="url(#shadow)"/>
 
-          <!-- Feet -->
-          <ellipse cx="171" cy="408" rx="57" ry="47" fill="url(#fur)"/>
-          <ellipse cx="329" cy="408" rx="57" ry="47" fill="url(#fur)"/>
-          <ellipse cx="170" cy="416" rx="31" ry="19" fill="#EBD0B1"/>
-          <ellipse cx="330" cy="416" rx="31" ry="19" fill="#EBD0B1"/>
+          <!-- Ноги -->
+          <ellipse cx="143" cy="356" rx="48" ry="40" fill="url(#fur)"/>
+          <ellipse cx="257" cy="356" rx="48" ry="40" fill="url(#fur)"/>
+          <ellipse cx="143" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
+          <ellipse cx="257" cy="365" rx="26" ry="15" fill="#F0D4B5"/>
 
-          <!-- Body -->
-          <ellipse cx="250" cy="309" rx="112" ry="136" fill="url(#fur)"/>
-          <ellipse cx="250" cy="338" rx="70" ry="88" fill="url(#furLight)"/>
+          <!-- Тело -->
+          <ellipse cx="200" cy="276" rx="88" ry="105" fill="url(#fur)"/>
+          <ellipse cx="200" cy="300" rx="53" ry="68" fill="url(#face)"/>
 
-          <!-- Ears -->
-          <circle cx="158" cy="105" r="48" fill="url(#fur)"/>
-          <circle cx="342" cy="105" r="48" fill="url(#fur)"/>
-          <circle cx="158" cy="105" r="26" fill="#AC7557"/>
-          <circle cx="342" cy="105" r="26" fill="#AC7557"/>
+          <!-- Уши -->
+          <circle cx="124" cy="87" r="39" fill="url(#fur)"/>
+          <circle cx="276" cy="87" r="39" fill="url(#fur)"/>
+          <circle cx="124" cy="87" r="22" fill="#A87556"/>
+          <circle cx="276" cy="87" r="22" fill="#A87556"/>
 
-          <!-- Head -->
-          <ellipse cx="250" cy="177" rx="116" ry="112" fill="url(#fur)"/>
+          <!-- Голова -->
+          <ellipse cx="200" cy="157" rx="91" ry="94" fill="url(#fur)"/>
 
-          <!-- Face -->
-          <ellipse cx="250" cy="202" rx="79" ry="62" fill="url(#furLight)"/>
-          <ellipse cx="250" cy="214" rx="36" ry="26" fill="#F4DEC5"/>
+          <!-- Морда -->
+          <ellipse cx="200" cy="182" rx="64" ry="49" fill="url(#face)"/>
+          <ellipse cx="200" cy="190" rx="28" ry="21" fill="#F8E8D2"/>
 
-          <!-- Eyes -->
-          <ellipse cx="208" cy="168" rx="6" ry="8" fill="#39251E"/>
-          <ellipse cx="292" cy="168" rx="6" ry="8" fill="#39251E"/>
-          <circle cx="210" cy="165" r="2" fill="#FFF8EC"/>
-          <circle cx="294" cy="165" r="2" fill="#FFF8EC"/>
+          <!-- Глаза -->
+          <ellipse cx="166" cy="149" rx="5" ry="7" fill="#38251D"/>
+          <ellipse cx="234" cy="149" rx="5" ry="7" fill="#38251D"/>
+          <circle cx="167" cy="147" r="1.8" fill="white"/>
+          <circle cx="235" cy="147" r="1.8" fill="white"/>
 
-          <!-- Nose and smile -->
-          <ellipse cx="250" cy="210" rx="13" ry="9" fill="#51362D"/>
-          <path d="M250 218 Q247 232 234 234 M250 218 Q253 232 266 234"
-                fill="none" stroke="#674438" stroke-width="3"
+          <!-- Нос и улыбка -->
+          <ellipse cx="200" cy="187" rx="11" ry="8" fill="#51362D"/>
+          <path d="M200 195 Q198 208 186 210 M200 195 Q202 208 214 210"
+                fill="none" stroke="#674438" stroke-width="2.5"
                 stroke-linecap="round"/>
 
-          <!-- Blush -->
-          <ellipse cx="185" cy="211" rx="17" ry="9" fill="#D98F80" opacity=".35"/>
-          <ellipse cx="315" cy="211" rx="17" ry="9" fill="#D98F80" opacity=".35"/>
+          <ellipse cx="143" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
+          <ellipse cx="257" cy="187" rx="14" ry="8" fill="#D98F80" opacity=".4"/>
 
-          <!-- Scarf -->
-          <path d="M151 258 Q250 293 349 258 L344 280 Q250 316 156 280Z"
+          <!-- Шарфик -->
+          <path d="M119 240 Q200 267 281 240 L276 258 Q200 285 124 258Z"
                 fill="#762B3D"/>
-          <path d="M300 279 L315 350 Q322 362 335 354 L329 273Z"
-                fill="#8C3849"/>
 
-          <!-- Arms behind box -->
-          <ellipse cx="151" cy="326" rx="43" ry="63"
-                   fill="url(#fur)" transform="rotate(-24 151 326)"/>
-          <ellipse cx="349" cy="326" rx="43" ry="63"
-                   fill="url(#fur)" transform="rotate(24 349 326)"/>
+          <!-- Руки позади шкатулки -->
+          <ellipse cx="119" cy="294" rx="35" ry="53"
+                   fill="url(#fur)" transform="rotate(-23 119 294)"/>
+          <ellipse cx="281" cy="294" rx="35" ry="53"
+                   fill="url(#fur)" transform="rotate(23 281 294)"/>
 
-          <!-- Box glow -->
-          <ellipse class="box-glow" cx="250" cy="360" rx="125" ry="110"
-                   fill="url(#innerGlow)"/>
+          <!-- Свечение -->
+          <ellipse class="magic-light" cx="200" cy="311" rx="115" ry="95"
+                   fill="url(#magicLight)"/>
 
-          <!-- Box interior -->
-          <path d="M167 349 Q250 331 333 349 L326 410 Q250 429 174 410Z"
-                fill="#291019" stroke="#C99D5C" stroke-width="3"/>
-
-          <!-- Sliding pregnancy test -->
-          <g class="pregnancy-test">
-            <rect x="195" y="310" width="110" height="39" rx="12"
-                  fill="url(#testBody)" stroke="#D8C8B6" stroke-width="2"/>
-            <rect x="272" y="318" width="24" height="23" rx="4"
-                  fill="#F1E3DD" stroke="#E3D0C6" stroke-width="1"/>
-            <rect x="278" y="321" width="4" height="17" rx="2" fill="#D65D7B"/>
-            <rect x="287" y="321" width="4" height="17" rx="2" fill="#D65D7B"/>
-            <rect x="202" y="322" width="45" height="13" rx="5" fill="#E9E1D9"/>
-            <path d="M208 327 H239" stroke="#CFC2B7" stroke-width="2" stroke-linecap="round"/>
+          <!-- Тест -->
+          <g class="test">
+            <rect x="150" y="270" width="100" height="35" rx="11"
+                  fill="#FFF9F1" stroke="#D8C8B6" stroke-width="2"/>
+            <rect x="214" y="277" width="26" height="21" rx="4"
+                  fill="#F1E3DD"/>
+            <rect x="220" y="280" width="4" height="15" rx="2" fill="#D65D7B"/>
+            <rect x="230" y="280" width="4" height="15" rx="2" fill="#D65D7B"/>
+            <rect x="159" y="282" width="40" height="10" rx="4" fill="#E9E1D9"/>
           </g>
 
-          <!-- Box front -->
-          <g class="box-front">
-            <path d="M166 353 Q250 371 334 353 L325 423 Q250 447 175 423Z"
-                  fill="url(#boxWood)" stroke="#D0A767" stroke-width="3"/>
-            <path d="M173 365 Q250 383 327 365"
-                  fill="none" stroke="#E3C181" stroke-width="3"/>
-            <path d="M183 416 Q250 435 317 416"
+          <!-- Основание шкатулки -->
+          <g class="chest-base">
+            <path d="M120 305 Q200 321 280 305 L270 367 Q200 386 130 367Z"
+                  fill="url(#chest)" stroke="#D0A767" stroke-width="2.5"/>
+            <path d="M126 316 Q200 332 274 316"
+                  fill="none" stroke="#E3C181" stroke-width="2"/>
+            <path d="M135 362 Q200 380 265 362"
                   fill="none" stroke="#B9814C" stroke-width="2"/>
-            <path d="M236 389 Q250 402 264 389"
-                  fill="none" stroke="#D8B477" stroke-width="2"/>
-            <circle cx="250" cy="398" r="7" fill="url(#gold)"/>
-            <circle cx="250" cy="398" r="3" fill="#FFF0C9"/>
+            <circle cx="200" cy="345" r="6" fill="url(#gold)"/>
+            <circle cx="200" cy="345" r="2.5" fill="#FFF0C9"/>
           </g>
 
-          <!-- Lid, attached to rear hinge -->
-          <g class="box-lid">
-            <path d="M169 352 Q250 332 331 352 L324 298 Q250 280 176 298Z"
-                  fill="url(#boxWood)" stroke="#D2AB6D" stroke-width="3"/>
-            <path d="M176 303 Q250 285 324 303"
+          <!-- Крышка -->
+          <g class="chest-lid">
+            <path d="M120 307 Q200 286 280 307 L274 267 Q200 249 126 267Z"
+                  fill="url(#chest)" stroke="#D2AB6D" stroke-width="2.5"/>
+            <path d="M126 271 Q200 253 274 271"
                   fill="none" stroke="#F0D49A" stroke-width="2"/>
-            <path d="M236 319 Q250 299 264 319 Q250 337 236 319Z"
-                  fill="url(#gold)"/>
-            <circle cx="250" cy="319" r="5" fill="#FFF3D2"/>
+            <circle cx="200" cy="286" r="7" fill="url(#gold)"/>
           </g>
 
-          <!-- Paws holding the box -->
-          <ellipse class="paw paw-left" cx="176" cy="345" rx="35" ry="25"
-                   fill="url(#furLight)" transform="rotate(-15 176 345)"/>
-          <ellipse class="paw paw-right" cx="324" cy="345" rx="35" ry="25"
-                   fill="url(#furLight)" transform="rotate(15 324 345)"/>
+          <!-- Лапы -->
+          <ellipse class="paw paw-left" cx="143" cy="302" rx="29" ry="20"
+                   fill="url(#face)" transform="rotate(-13 143 302)"/>
+          <ellipse class="paw paw-right" cx="257" cy="302" rx="29" ry="20"
+                   fill="url(#face)" transform="rotate(13 257 302)"/>
         </svg>
 
         <div class="scene-caption" id="sceneCaption">
-          <span>✦</span> Маленькое чудо уже ждёт тебя <span>✦</span>
+          ✦ Маленькое чудо уже ждёт тебя ✦
         </div>
       </div>
 
@@ -205,8 +198,9 @@
         <p class="hint">Осторожно, внутри кое-что особенное ♡</p>
       </div>
 
-      <section class="reveal-message" id="revealMessage" aria-live="polite" hidden>
-        <div class="reveal-divider"><span>✦</span></div>
+      <section class="reveal-message" id="revealMessage"
+               aria-live="polite" hidden>
+        <div class="reveal-divider">✦</div>
         <p class="reveal-kicker">НАШЕ МАЛЕНЬКОЕ ЧУДО</p>
         <h2>Кажется, нас<br><em>теперь трое...</em></h2>
         <p class="reveal-text">
@@ -216,13 +210,13 @@
         <div class="heart">♥</div>
         <p class="signature">Я люблю тебя!</p>
       </section>
-    </section>
 
-    <footer class="footer">
-      <span>СОЗДАНО С ЛЮБОВЬЮ</span>
-      <span class="footer-heart">♥</span>
-      <span>И НЕМНОГО НОВОГОДНЕГО ВОЛШЕБСТВА</span>
-    </footer>
+    </section>
   </main>
+
+  <footer class="footer">
+    СОЗДАНО С ЛЮБОВЬЮ <span>♥</span> И НЕМНОГО НОВОГОДНЕГО ВОЛШЕБСТВА
+  </footer>
+
 </body>
 </html>
